@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moonlight Vault</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #0a0f2c, #02040f);
+      color: #e0e6ff;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+      background: linear-gradient(90deg, #6aa9ff, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+      background: rgba(255,255,255,0.03);
+    }
+
+    nav a {
+      color: #9fb4ff;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 2rem;
+      border-radius: 20px;
+      margin-top: 2rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: none;
+      background: #111633;
+      color: white;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      background: #6aa9ff;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #vault {
+      display: none;
+    }
+
+    .error {
+      color: #ff6b6b;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Moonlight Vault</h1>
+  <p>Geschützter Bereich</p>
+</header>
+
+<div class="container">
+
+  <!-- LOGIN -->
+  <div class="card" id="loginBox">
+    <h2>Login</h2>
+    <input type="password" id="password" placeholder="Passwort eingeben">
+    <button onclick="login()">Einloggen</button>
+    <p class="error" id="error"></p>
+  </div>
+
+  <!-- VAULT -->
+  <div class="card" id="vault">
+    <h2>🔐 Willkommen im Vault</h2>
+    <p>Du hast Zugriff auf den geschützten Bereich.</p>
+  </div>
+
+</div>
+
+<script>
+  const correctPassword = "moon123"; // <-- HIER Passwort ändern
+
+  function login() {
+    const input = document.getElementById("password").value;
+    const error = document.getElementById("error");
+
+    if (input === correctPassword) {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("vault").style.display = "block";
+    } else {
+      error.textContent = "Falsches Passwort";
+    }
+  }
+</script>
+
+</body>
+</html>
